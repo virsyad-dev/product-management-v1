@@ -46,12 +46,20 @@ function findProductById(idProducts) {
 }
 
 
-function getTotalStock (totalStock) {
+function getTotalStock () {
     totalStock = products.reduce((sum, product) => {
         return (sum += product.stock)
     }, 0)
 
     console.log(`Total Stock: ${totalStock}`);
+}
+
+function getMostExpensiveProduct () {
+    productPrice = products.reduce((highest, product) => {
+        return product.price > highest.price ? product : highest;
+    })
+
+    console.log(`product dengan harga tertiggi: ${productPrice.name} dengan harga ${productPrice.price}`);
 }
 // Testing
 
@@ -66,4 +74,5 @@ const inputNewProducts = [
 addProduct(inputNewProducts);
 displayProduct(products);
 findProductById(2);
+getMostExpensiveProduct();
 getTotalStock();
