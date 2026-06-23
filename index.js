@@ -29,12 +29,35 @@ function displayProduct(allProduct) {
   });
 }
 
-function addProduct(newProduct) {
-  products = [...products, ...newProduct];
+function addProduct(newProducts) {
+  const clearProduct = [];
+
+  newProducts.forEach((newProduct) => {
+    const existsInDatabase = products.some(
+      (product) => product.id === newProduct.id,
+    );
+
+    const existsInQueue = clearProduct.some(
+      (product) => product.id === newProduct.id,
+    );
+
+    const isDuplicate = existsInQueue || existsInDatabase;
+
+    if (!isDuplicate) {
+      clearProduct.push(newProduct);
+      console.log(
+        `Aman: Tidak ada duplikasi untuk ID ${newProduct.id} (${newProduct.name})`,
+      );
+    } else {
+      console.log("Terdapat duplikasi id");
+    }
+  });
+
+  products = [...products, ...clearProduct];
 }
 
 function findProductById(idProducts) {
-  const findId = products.find((product) => product.id === idProducts)
+  const findId = products.find((product) => product.id === idProducts);
 
   if (findId) {
     console.log(`data dengan id ${idProducts} telah ditemukan`);
@@ -45,30 +68,31 @@ function findProductById(idProducts) {
   }
 }
 
+function getTotalStock() {
+  const totalStock = products.reduce((sum, product) => {
+    return (sum += product.stock);
+  }, 0);
 
-function getTotalStock () {
-    totalStock = products.reduce((sum, product) => {
-        return (sum += product.stock)
-    }, 0)
-
-    console.log(`Total Stock: ${totalStock}`);
+  console.log(`Total Stock: ${totalStock}`);
 }
 
-function getMostExpensiveProduct () {
-    productPrice = products.reduce((highest, product) => {
-        return product.price > highest.price ? product : highest;
-    })
+function getMostExpensiveProduct() {
+  const productPrice = products.reduce((highest, product) => {
+    return product.price > highest.price ? product : highest;
+  });
 
-    console.log(`product dengan harga tertiggi: ${productPrice.name} dengan harga ${productPrice.price}`);
+  console.log(
+    `product dengan harga tertiggi: ${productPrice.name} dengan harga ${productPrice.price}`,
+  );
 }
 // Testing
 
 const inputNewProducts = [
   { id: 4, name: "Mousepad", price: 200000, stock: 15 },
-  { id: 5, name: "Monitor 24 Inch", price: 1800000, stock: 3 },
+  { id: 2, name: "Monitor 24 Inch", price: 1800000, stock: 3 },
   { id: 6, name: "Headset Bluetooth", price: 450000, stock: 2 },
-  { id: 7, name: "Webcam HD", price: 600000, stock: 5 }, // Ini akan ditolak karena ID 2 sudah milik Mouse
-  { id: 8, name: "Speaker Aktif", price: 850000, stock: 12 }, // Ini akan ditolak karena ID 4 duplikat di antrean (Mousepad)
+  { id: 7, name: "Webcam HD", price: 600000, stock: 5 },
+  { id: 8, name: "Speaker Aktif", price: 850000, stock: 12 },
 ];
 
 addProduct(inputNewProducts);
